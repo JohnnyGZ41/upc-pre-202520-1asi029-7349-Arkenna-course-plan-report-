@@ -1,0 +1,22 @@
+Lección 2: Variables y Datos (La Memoria del Cerebro)
+Genial Ya podemos "hablar", pero un programa inteligente necesita recordar cosas. Para eso usamos Variables.
+Una variable es como una caja en la memoria con una etiqueta. Debemos decirle a Java qué tipo de cosa guardará:
+•	int: Para números enteros (ej: 10, -5, 2025). 
+•	String: Para texto (siempre entre comillas " "). 
+•	boolean: Para guardar solo true (verdadero) o false (falso).
+Vamos a empezar nuestro proyecto: un juego de " ". 
+En onlinegdb.com, borren el "Hola, Java!" y escriban esto en el main:
+public class Main {
+    public static void main(String[] args) {
+
+  
+        String nombre = "Sofía";
+        int edad = 16;
+        boolean estudiante = true;
+
+        System.out.println("Hola, mi nombre es " + nombre + ".");
+        System.out.println("Tengo " + edad + " años.");
+        System.out.println("¿Soy estudiante? " + estudiante);
+    }
+}
+Presionemos Run y verán el resultado

@@ -1,0 +1,26 @@
+Lección 3: Tomando Decisiones (if / else)
+Nuestro programa es tonto. Solo informa, pero no reacciona. ¿Cómo le decimos que compare el intento con el número secreto?
+¡Usamos Estructuras de Control! La más importante es if (Si...).
+Le diremos: "SI el intentoDelUsuario es IGUAL AL numeroSecreto, imprime 'Ganaste'".
+OJO Un error común:
+•	intento = 5; (Un solo =) significa "guardar 5 en la caja".
+•	if (intento == 5) (Doble ==) significa "preguntar si la caja es igual a 5".
+Vamos a modificar nuestro main:
+public class Main {
+    public static void main(String[] args) {
+
+        String nombre = "Sofía";
+        int edad = 16;
+        boolean estudiante = true;
+
+        System.out.println("Hola, mi nombre es " + nombre + ".");
+        System.out.println("Tengo " + edad + " años.");
+        System.out.println("¿Soy estudiante? " + estudiante);
+
+        if (edad >= 18) {
+            System.out.println("Soy mayor de edad. ");
+        } else {
+            System.out.println("Soy menor de edad. ");
+        }
+    }
+}

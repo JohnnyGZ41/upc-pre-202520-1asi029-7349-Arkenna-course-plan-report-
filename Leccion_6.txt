@@ -1,0 +1,99 @@
+Lección 6: Protegiendo tu Código (Encapsulación) y Errores Comunes
+¡Última lección! Nuestro código POO es organizado, pero no es seguro.
+Desde main, un programador tramposo podría escribir: miJuego.numeroSecreto = 1; ¡Y arruinaría el juego!
+Esto significa que nadie fuera de la clase podrá modificar directamente los datos internos (por ejemplo, la edad), sino solo a través de métodos controlados llamados getters y setters.
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner lector = new Scanner(System.in);
+
+        System.out.println("=== Creador de Tarjetas Seguras ===");
+
+        System.out.print("Escribe tu nombre: ");
+        String nombre = lector.nextLine();
+
+        System.out.print("Escribe tu edad: ");
+        int edad = lector.nextInt();
+        lector.nextLine();
+
+        System.out.print("¿Eres estudiante? (true/false): ");
+        boolean estudiante = lector.nextBoolean();
+
+        
+        Persona persona1 = new Persona(nombre, edad, estudiante);
+
+        
+        persona1.mostrarPresentacion();
+        persona1.verificarEdad();
+
+        System.out.println("\n¿Deseas actualizar tu edad? Escribe una nueva edad:");
+        int nuevaEdad = lector.nextInt();
+        persona1.setEdad(nuevaEdad);
+
+        System.out.println("\nEdad actualizada correctamente. Nueva tarjeta:");
+        persona1.mostrarPresentacion();
+        persona1.verificarEdad();
+
+        lector.close();
+
+        System.out.println("\n¡Código protegido y seguro con encapsulación! ");
+    }
+}
+class Persona {
+    private String nombre;
+    private int edad;
+    private boolean estudiante;
+
+    public Persona(String nombre, int edad, boolean estudiante) {
+        this.nombre = nombre;
+        this.edad = edad;
+        this.estudiante = estudiante;
+        System.out.println("\nNueva persona creada correctamente \n");
+    }
+
+    public void mostrarPresentacion() {
+        System.out.println("--- Tarjeta de Presentación ---");
+        System.out.println("Nombre: " + this.nombre);
+        System.out.println("Edad: " + this.edad);
+        System.out.println("¿Estudiante?: " + this.estudiante);
+    }
+
+    public void verificarEdad() {
+        if (this.edad >= 18) {
+            System.out.println("Eres mayor de edad ");
+        } else {
+            System.out.println("Eres menor de edad ");
+        }
+    }
+    public String getNombre() {
+        return this.nombre;
+    }
+
+    public int getEdad() {
+        return this.edad;
+    }
+
+    public boolean isEstudiante() {
+        return this.estudiante;
+    }
+
+    public void setNombre(String nuevoNombre) {
+        this.nombre = nuevoNombre;
+    }
+
+    public void setEdad(int nuevaEdad) {
+        if (nuevaEdad > 0 && nuevaEdad < 120) {
+            this.edad = nuevaEdad;
+        } else {
+            System.out.println("Edad inválida. No se actualizó el valor.");
+        }
+    }
+
+    public void setEstudiante(boolean nuevoEstado) {
+        this.estudiante = nuevoEstado;
+    }
+}
+
+¡Has aprendido los fundamentos! ¡Sigue creando!

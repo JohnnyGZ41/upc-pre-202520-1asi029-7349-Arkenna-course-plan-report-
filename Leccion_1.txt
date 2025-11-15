@@ -1,0 +1,12 @@
+Lección 1: ¿Qué es la Programación y tu primer "Hola" en Java?
+¿Alguna vez han usado una app que responde a sus acciones, o han jugado un juego como Minecraft? Eso no es solo una "página" estática; ¡es un programa con un cerebro!
+Piénsenlo así: si un sitio web es como una revista (imágenes y texto), un programa en Java es como un robot. Tiene un "cerebro", puede tomar decisiones, recordar cosas y hacer tareas.
+Hoy, vamos a aprender a darle nuestra primera orden a ese cerebro. Y lo mejor: no tienen que instalar nada
+Usaremos una herramienta 100% online y gratuita llamada OnlineGDB.
+1.	Abran onlinegdb.com.
+2.	Arriba a la derecha, asegúrense de que el lenguaje diga "Java".
+3.	Verán un código de ejemplo. Borren todo lo que está dentro de public static void main(String[] args) { ... }.
+4.	Escriban esta línea, ¡su primera orden!:
+System.out.println("¡Hola, Java!");
+System.out.println() o mejor dicho sout, es el comando para "mostrar esto en la consola" (la pantalla negra de abajo).
+Le damos al boton Verde "Run". Miren abajo y verán que en la consola aparecerá el mensaje que usted ha puesto

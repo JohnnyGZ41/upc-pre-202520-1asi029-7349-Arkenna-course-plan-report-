@@ -1,0 +1,63 @@
+Lección 5: ¡La Magia de la POO! Clases y Objetos
+¡Felicidades! Tienen un juego que funciona. Pero hay un problema: todo nuestro código está mezclado en Main. Si quisiéramos añadir un segundo jugador, sería un caos.
+La Programación Orientada a Objetos (POO) se trata de organización.
+Vamos a crear un "molde" (una Clase) para nuestro juego.
+•	Clase: El plano de un carro.
+•	Objeto: Un carro real que construimos usando el plano.
+import java.util.Scanner; 
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner lector = new Scanner(System.in);
+
+        System.out.println("=== Creador de Tarjetas de Presentación ===");
+
+        System.out.print("Escribe tu nombre: ");
+        String nombre = lector.nextLine();
+
+        System.out.print("Escribe tu edad: ");
+        int edad = lector.nextInt();
+        lector.nextLine(); // limpiar salto de línea
+
+        System.out.print("¿Eres estudiante? (true/false): ");
+        boolean estudiante = lector.nextBoolean();
+        Persona persona1 = new Persona(nombre, edad, estudiante);
+        persona1.mostrarPresentacion();
+        persona1.verificarEdad();
+
+        lector.close();
+    }
+}
+
+class Persona {
+    String nombre;
+    int edad;
+    boolean estudiante;
+
+    
+    public Persona(String nombre, int edad, boolean estudiante) {
+        this.nombre = nombre;
+        this.edad = edad;
+        this.estudiante = estudiante;
+        System.out.println("\n¡Nueva persona creada con éxito!\n");
+    }
+
+   
+    public void mostrarPresentacion() {
+        System.out.println("--- Tarjeta de Presentación ---");
+        System.out.println("Nombre: " + this.nombre);
+        System.out.println("Edad: " + this.edad);
+        System.out.println("¿Estudiante?: " + this.estudiante);
+    }
+
+    public void verificarEdad() {
+        if (this.edad >= 18) {
+            System.out.println("Eres mayor de edad ");
+        } else {
+            System.out.println("Eres menor de edad ");
+        }
+    }
+}
+
+¡Ahora nuestro código está organizado! Esa es la base de la POO.
